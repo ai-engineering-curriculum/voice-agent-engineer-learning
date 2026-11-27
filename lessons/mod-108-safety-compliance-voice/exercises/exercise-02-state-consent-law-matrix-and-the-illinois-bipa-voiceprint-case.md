@@ -14,7 +14,7 @@ You are shipping an inbound voice agent for a fictional fintech, "TrueCredit." T
 
 - [Chapter 2 — State Call-Recording Consent and the Illinois BIPA Voiceprint Rule](../02-state-recording-consent-and-bipa.md).
 - Primary sources: statutes in the Chapter 2 table (CA Penal § 632, FL § 934.03, IL 720 ILCS 5/14-2, MA ch. 272 § 99, MT § 45-8-213, NV NRS 200.620, NH RSA 570-A:2, PA 18 Pa.C.S. § 5704, WA RCW 9.73.030, MD CJP § 10-402) and [BIPA 740 ILCS 14](https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004&ChapterID=57).
-- Secondary: NCSL or Reporters Committee for Freedom of the Press state-by-state recording-law summary for a sanity check, but cite the statutes themselves in your deliverable. <!-- needs-research: confirm NCSL/RCFP survey is current at time of use -->
+- Secondary: a current state-by-state recording-law summary (e.g., the [Reporters Committee for Freedom of the Press recording guide](https://www.rcfp.org/introduction-to-reporters-recording-guide/) or NCSL) for a sanity check, but cite the statutes themselves in your deliverable.
 
 ## Steps
 
@@ -63,7 +63,7 @@ You are shipping an inbound voice agent for a fictional fintech, "TrueCredit." T
 
 - Several state statutes exempt calls where notice is given at the start. The MA § 99 "secret" qualifier is the classic. Read the actual statute language rather than secondary summaries — the carve-outs matter.
 - Nevada's statute at NRS 200.620 reads as two-party *for telephone* calls after the *Lane v. Allstate* interpretation; the statute text alone would read differently. This is a classic caselaw-trumps-text situation; cite both.
-- For BIPA, the Supreme Court of Illinois cases *Rosenbach v. Six Flags* (2019), *McDonald v. Symphony Bronzeville Park* (2022), and *Cothron v. White Castle* (2023), and the SB 2979 amendment (signed August 2024) are the key developments. Cite them in your enrollment-flow brief. <!-- needs-research: confirm SB 2979 effective date and the current statutory-damages posture at time of use -->
+- For BIPA, the Supreme Court of Illinois cases *Rosenbach v. Six Flags* (2019), *McDonald v. Symphony Bronzeville Park* (2022), and *Cothron v. White Castle* (2023), and the SB 2979 amendment (Public Act 103-0769, signed August 2, 2024, effective immediately, limiting liability to a single recovery per person per violation type and later held by the Seventh Circuit to apply retroactively) are the key developments. Cite them in your enrollment-flow brief.
 - For the pause-recording primitive, consult [Twilio's recording API](https://www.twilio.com/docs/voice/api/recording) and the `pauseRecording` action; verify the provider's stated behaviour (does it stop *and* strip, or just stop writing from this moment?).
 
 ## Acceptance criteria

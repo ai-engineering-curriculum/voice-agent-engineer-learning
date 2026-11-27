@@ -104,7 +104,7 @@ For a voice agent dialling into the UK:
 
 - The FCC's 2024 AI-voice ruling is not UK law, but Regulation 19 already caught AI-driven automated calls. The ICO [guidance updated for AI](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/) confirms the same reading.
 - Register the calling numbers with the TPS/CTPS before dialing and check the lists at call time.
-- The ICO has fined AI-driven call campaigns at seven-figure levels (Cityline Communications, DM Design Bedrooms, among others). <!-- needs-research: cite current ICO enforcement register at time of use for recent AI-call actions -->
+- The ICO has fined call-campaign operators at six- and seven-figure levels for unlawful marketing calls, and in September 2025 issued a combined £550,000 in penalties against two energy firms specifically for AI voice-avatar outbound calls. Check the current [ICO enforcement action register](https://ico.org.uk/action-weve-taken/enforcement/) for recent cases, and note that the Data (Use and Access) Act 2025 raised the PECR fine cap from £500,000 to the UK-GDPR ceiling (currently up to £17.5 million or 4% of worldwide turnover).
 
 ## Ofcom silent and abandoned call rules
 

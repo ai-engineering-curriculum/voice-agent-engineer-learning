@@ -8,7 +8,7 @@ The EU AI Act (Regulation (EU) 2024/1689, published in the Official Journal on J
 2. **Transparency** (Article 50) — synthetic audio and chatbots must disclose themselves.
 3. **High-risk classification** (Annex III) — certain voice-system deployments flip the whole GPAI / provider / deployer obligation stack on.
 
-The AI Act's application is staged. Prohibitions applied from **2 February 2025** (Article 113(a)). GPAI obligations from **2 August 2025** (Article 113(b)). High-risk + transparency from **2 August 2026**. Full application including existing high-risk systems from **2 August 2027**. If you are reading this at authoring time, check the current application state for every article you rely on. <!-- needs-research: confirm application dates and any Commission guidance updates at the time of use -->
+The AI Act's application is staged. Prohibitions and AI-literacy obligations applied from **2 February 2025** (Article 113(a)). GPAI obligations from **2 August 2025** (Article 113(b)). The general date of application, including Article 50 transparency, is **2 August 2026**. Most Annex III high-risk obligations currently sit at **2 August 2027**, and Annex I high-risk at **2 August 2028**; the Commission has also introduced additional staging through subsequent omnibus and guidance measures. If you are reading this at authoring time, check the current application state on the [Commission's AI Act implementation page](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) for every article you rely on.
 
 The AI Act's penalties scale: up to **€35 million or 7% of worldwide annual turnover** for prohibited-practice violations; up to €15 million or 3% for other obligations. These are GDPR-shaped numbers. Treat them like it.
 
@@ -79,7 +79,7 @@ Article 51–55 impose obligations on providers of general-purpose AI models —
 
 For "systemic risk" GPAI (currently models trained with >10²⁵ FLOPs, Article 51), add Article 55 obligations: model evaluation, adversarial testing, serious-incident reporting, cybersecurity.
 
-**Engineer-shaped translation:** you are usually a *deployer* of a GPAI model, not a provider. Your obligation is primarily Article 50 transparency + Article 25 "putting-on-the-market" responsibilities. But if you fine-tune a model into a product that is itself GPAI (unlikely for a voice agent), you inherit provider obligations. The [AI Office GPAI Code of Practice](https://digital-strategy.ec.europa.eu/en/policies/ai-code-practice) codifies the current compliance expectations; check for the current version. <!-- needs-research: confirm current Code of Practice version and finalization status at the time of use -->
+**Engineer-shaped translation:** you are usually a *deployer* of a GPAI model, not a provider. Your obligation is primarily Article 50 transparency + Article 25 "putting-on-the-market" responsibilities. But if you fine-tune a model into a product that is itself GPAI (unlikely for a voice agent), you inherit provider obligations. The [AI Office GPAI Code of Practice](https://digital-strategy.ec.europa.eu/en/policies/ai-code-practice) was finalized on 10 July 2025 and endorsed by the Commission and Member States ahead of the 2 August 2025 GPAI-obligations effective date; it has three chapters (Transparency, Copyright, and Safety-and-Security, the last applying only to systemic-risk GPAI). Confirm the current revision at the Commission page above.
 
 ## Putting it together — the EU deployment checklist
 

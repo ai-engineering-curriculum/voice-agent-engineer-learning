@@ -25,7 +25,7 @@ The federal baseline is one-party. State wiretap statutes layer on top. The foll
 | Pennsylvania | [18 Pa. Cons. Stat. § 5704](https://www.legis.state.pa.us/cfdocs/legis/LI/consCheck.cfm?txtType=HTM&ttl=18&div=0&chpt=57) | All-party consent except for enumerated exceptions. |
 | Washington | [RCW 9.73.030](https://app.leg.wa.gov/RCW/default.aspx?cite=9.73.030) | All-party consent. |
 
-(The learning objective lists nine; the table above adds Maryland, which is also widely cited. Connecticut's *civil* statute is all-party, but its criminal statute is one-party — check the matter type. Verify the current state statute text before any flow goes live. <!-- needs-research: confirm the list against the most recent NCSL or Reporters Committee survey at the time of use -->)
+(The learning objective lists nine; the table above adds Maryland, which is also widely cited. Connecticut's *civil* statute is all-party, but its criminal statute is one-party — check the matter type. Verify the current statute text — and cross-check against a current state-by-state survey such as the [Reporters Committee for Freedom of the Press recording guide](https://www.rcfp.org/introduction-to-reporters-recording-guide/) — before any flow goes live.)
 
 **The practical rule for a multi-state voice agent:** capture consent *on the call* from every party. The classic opening is:
 
@@ -92,7 +92,7 @@ The engineer-shaped translation:
 
 ## BIPA litigation posture
 
-BIPA has a private right of action (§ 20), statutory damages (\$1,000 negligent, \$5,000 intentional), and — per *Cothron v. White Castle*, 216 Ill. 2d 1 (2023) — damages can accrue *per scan*, not per enrollment, which has driven the nine-figure settlement outcomes. The SB 2979 amendment (signed August 2024) narrowed *Cothron* by capping damages at one per person per violation type. <!-- needs-research: confirm current statutory damages posture after SB 2979 at time of use -->
+BIPA has a private right of action (§ 20), statutory damages (\$1,000 negligent, \$5,000 intentional), and — per *Cothron v. White Castle*, 216 Ill. 2d 1 (2023) — damages can accrue *per scan*, not per enrollment, which has driven the nine-figure settlement outcomes. The SB 2979 amendment (Public Act 103-0769, signed by Governor Pritzker on August 2, 2024, effective immediately) narrowed *Cothron* by limiting liability to a single recovery per person per violation type regardless of the number of collections, and the Seventh Circuit has held the amendment applies retroactively to pending cases.
 
 Most voice-agent teams handle BIPA by **avoiding voiceprints entirely** unless the product requires voice biometric auth. If you can design the call flow with a knowledge-based or SMS-OTP second factor instead of voice-print auth, do that. The voiceprint buys you one UX win (no extra factor) at the cost of a BIPA-shaped surface and the matching retention / consent flows.
 
@@ -123,7 +123,7 @@ Provider primitives:
 - **Twilio** — `<Record recordingStatusCallback>` + `pauseRecording` / `resumeRecording` REST actions, or `<Pay>` for a PCI-safe card capture that never enters recording ([twilio.com/docs/voice/api/payment-resource](https://www.twilio.com/docs/voice/api/payment-resource)).
 - **Vonage** — `recording:action` NCCO with pause support ([developer.vonage.com/en/voice/voice-api/features/recording](https://developer.vonage.com/en/voice/voice-api/features/recording)).
 - **Amazon Connect** — `UpdateContactAttributes` with secure-input blocks ([docs.aws.amazon.com/connect/latest/adminguide/secure-input.html](https://docs.aws.amazon.com/connect/latest/adminguide/secure-input.html)).
-- **Google Cloud Contact Center AI** — DTMF-only input blocks. <!-- needs-research: current API surface for descope on CCAI -->
+- **Google Cloud Contact Center AI** (now part of Gemini Enterprise for Customer Experience) — DTMF-masking-based secure-input patterns; verify the current API surface and PCI-scope documentation on [cloud.google.com/security/compliance/pci-dss](https://cloud.google.com/security/compliance/pci-dss).
 
 The pause primitive is the join point between this chapter and PCI DSS (Chapter 5).
 

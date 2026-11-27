@@ -21,7 +21,7 @@ For a voice agent:
 HIPAA has three operative rules that the voice engineer needs to track:
 
 1. **Privacy Rule** ([45 CFR 164.500–534](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164)) — permissible uses and disclosures, minimum-necessary principle, patient rights (access, amendment, accounting of disclosures).
-2. **Security Rule** ([45 CFR 164.302–318](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C)) — administrative, physical, and technical safeguards for electronic PHI (ePHI). The HHS proposed a significant update in December 2024 to tighten the technical safeguards; final rule pending at authoring time. <!-- needs-research: confirm whether the 2024 NPRM has been finalized and incorporate the final technical safeguards -->
+2. **Security Rule** ([45 CFR 164.302–318](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C)) — administrative, physical, and technical safeguards for electronic PHI (ePHI). HHS issued an NPRM on December 27, 2024 (published at [90 FR 898, January 6, 2025](https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information)) to tighten the technical safeguards; OCR has publicly targeted a 2026 timeframe for a final rule but had not finalized it at authoring time.
 3. **Breach Notification Rule** ([45 CFR 164.400–414](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D)) — 60-day notification to subjects + HHS for breaches of unsecured PHI.
 
 ### The Business Associate Agreement (BAA)
@@ -53,7 +53,7 @@ The Security Rule's technical safeguards (164.312) relevant to voice:
 - **Person or entity authentication (164.312(d))** — verify a person seeking access is who they claim.
 - **Transmission security (164.312(e))** — integrity and encryption during transmission.
 
-The 2024 NPRM would add specific requirements for MFA, encryption at rest, and vulnerability management; check the status before standing up a new HIPAA-scoped service. <!-- needs-research: confirm final form of 2024 Security Rule NPRM -->
+The 2024 NPRM would add specific requirements for MFA for all systems accessing ePHI (with narrow documented exceptions), encryption of ePHI at rest and in transit as a required (not addressable) implementation specification, network segmentation, and annual written verification by business associates that they have deployed the required technical safeguards. Check the finalization status before standing up a new HIPAA-scoped service.
 
 ### HHS guidance on AI-assisted scribing
 

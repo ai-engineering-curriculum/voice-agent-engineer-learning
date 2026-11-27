@@ -5,7 +5,7 @@
 Three community catalogs are the common reference-points for AI-system threat modelling:
 
 - **[OWASP Top 10 for LLM Applications](https://genai.owasp.org/)** — 2025 edition (v1 published 2023, v2 in 2025). Application-security framing of LLM-specific risks.
-- **[OWASP Agentic AI — Threats and Mitigations](https://genai.owasp.org/)** — an OWASP GenAI Security Project document focused on agentic / tool-using / autonomous systems. Published 2024–2025. <!-- needs-research: confirm current version and item numbering at time of use -->
+- **[OWASP Agentic AI — Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)** — an OWASP GenAI Security Project document focused on agentic / tool-using / autonomous systems. Version 1.0 was published in February 2025 (threats T1–T15); version 1.1 followed in December 2025 (extended to T17). OWASP also published a separate Agentic Top 10 (ASI01–ASI10) on December 9, 2025. Confirm the current version before use.
 - **[MITRE ATLAS](https://atlas.mitre.org/)** — Adversarial Threat Landscape for Artificial-Intelligence Systems. ATT&CK-style tactics × techniques catalog for ML systems.
 
 None of them was written for voice specifically. This chapter walks the entries that *do* change shape for a voice agent — the audio channel adds adversarial surface the text side does not have — and gives the voice-specific manifestations.
@@ -45,7 +45,7 @@ A less obvious variant: **cross-call injection**. The caller tells the agent som
 
 **LLM10 — Unbounded Consumption.** For voice, the manifestation is *call-side denial of service*: an attacker places many long-running calls that each consume a model session and a telephony leg. Cost + capacity attack. Mitigation: per-caller / per-number rate limits, call-duration caps, concurrent-session budgets.
 
-Verify current list and numbering against [the OWASP LLM project](https://genai.owasp.org/). The v2 2025 edition reshaped several items; the mapping above uses the 2025 names. <!-- needs-research: confirm current OWASP LLM Top 10 ordering at time of use -->
+Verify current list and numbering against [the OWASP LLM project](https://genai.owasp.org/). The mapping above uses the 2025 edition (OWASP Top 10 for LLM Applications, v4.2.0a, released November 17, 2024 for the 2025 catalog cycle), which reshaped several items from the 2023 list.
 
 ## OWASP Agentic AI — voice-channel manifestations
 
@@ -58,7 +58,7 @@ The OWASP Agentic AI threats document covers the "agent takes autonomous actions
 - **Model-chaining pollution** — the agent calls another agent (orchestration) and inherits unverified output. Validate every inter-agent handoff.
 - **Logging and audit insufficiency** — the agent took an action nobody can reconstruct after the fact. Log every tool call with arguments, timestamps, identity, and outcome.
 
-Check the current OWASP Agentic AI item list and update the mapping. The field is evolving fast. <!-- needs-research: cite the current OWASP Agentic AI threat items at time of use -->
+Check the current OWASP Agentic AI item list and update the mapping — in addition to the Agentic Threats and Mitigations document (v1.1, T1–T17, Dec 2025), OWASP now publishes an Agentic Top 10 (ASI01 Agent Behavior Hijack, ASI02 Tool Misuse and Exploitation, ASI03 Identity & Privilege Abuse, ASI04 Agentic Supply Chain Vulnerabilities, ASI05 Unexpected Code Execution, ASI06 Memory & Context Injection, ASI07 Insecure Inter-Agent Communication, ASI08 Cascading Failures, ASI09 Human-Agent Trust Exploitation, ASI10 Rogue Agents). The field is evolving fast.
 
 ## MITRE ATLAS — voice-adjacent tactics and techniques
 
@@ -71,7 +71,7 @@ ATLAS organizes adversarial ML behaviours by ATT&CK-style tactics. Voice-channel
 - **AML.T0047 Insecure Output Handling** — downstream systems processing LLM output without validation. Voice variant: TTS speaking out tokens the LLM output without filtering.
 - **AML.T0054 LLM Jailbreak** — removing alignment via crafted prompts. Voice variant: *audio-domain* jailbreaks — see below.
 
-The ATLAS "voice" entries are sparse because the catalog was initially built for text / image. Expect additions through 2025. <!-- needs-research: check ATLAS for new voice-specific techniques at time of use -->
+The ATLAS "voice" entries are sparse because the catalog was initially built for text / image, but voice-relevant coverage has grown: AML.T0051 LLM Prompt Injection now carries sub-techniques (.000 Direct, .001 Indirect, .002 Triggered) and explicitly lists voice transcript as an attacker channel, and recent ATLAS releases have added techniques around LLM-based and agentic systems. Check ATLAS for new voice-specific techniques before you rely on this mapping.
 
 ## Audio-domain adversarial commands
 
@@ -81,7 +81,7 @@ The *audio-specific* attack class the text catalogs don't cover: adversarial aud
 - **CommanderSong (Yuan et al., USENIX Security 2018, [arXiv:1801.08535](https://arxiv.org/abs/1801.08535))** — adversarial commands hidden inside music. The audio sounds like music to humans; ASR transcribes a command phrase. Mitigation: STT ensemble with a music-detection front-end.
 - **Psychoacoustic hiding (Schönherr et al., 2019)** — perturbations under the human hearing threshold. Signal-domain defences struggle; detection via adversarial-robust ASR training.
 - **Universal adversarial perturbations against ASR (Neekhara et al., 2019)** — a single perturbation that converts arbitrary speech into a target transcription.
-- **Audio-domain jailbreaks of multimodal LLMs** — a current research area. Models that accept audio directly (Gemini Live, GPT-4o audio mode) have begun to show audio-only jailbreak paths. <!-- needs-research: cite the most recent audio-jailbreak research at time of use -->
+- **Audio-domain jailbreaks of multimodal LLMs** — a current research area. Models that accept audio directly (Gemini Live, GPT-4o audio mode) have shown audio-only jailbreak paths with substantial modality asymmetry (e.g., content refused in text succeeding when delivered as audio). See [Audio Jailbreak: An Open Comprehensive Benchmark for Jailbreaking Large Audio-Language Models](https://arxiv.org/abs/2505.15406) (2025), ["From Prompt to Perturbation": An Adaptive Framework for Voice-Based Jailbreaks on Audio LLMs](https://arxiv.org/abs/2502.00735) (2025), and [Multilingual and Multi-Accent Jailbreaking of Audio LLMs](https://arxiv.org/abs/2504.01094) (2025) for representative work; re-check the current literature at time of use.
 
 For a voice agent receiving PSTN or WebRTC audio, the audio has already been band-limited to 8 kHz or 16 kHz by the telephony codec. DolphinAttack ultrasonics are therefore effectively filtered for PSTN inputs; they remain a surface for direct-microphone deployments (smart-speaker integrations). CommanderSong-style and psychoacoustic-hiding attacks survive codec passage and are the harder ones.
 

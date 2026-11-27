@@ -28,7 +28,7 @@ ASVspoof 5 (announced 2024, Interspeech Challenge) includes increasingly realist
 - **ASVspoof 2021** — adds the DF track and codec / channel variability.
 - **ASVspoof 5 / 2024** — adversarial, including unseen TTS systems.
 
-See the ASVspoof overview paper (Wang et al., 2024, [arXiv:2408.08739](https://arxiv.org/abs/2408.08739)) for the current methodology. <!-- needs-research: confirm specific challenge dataset year in use at the time of training a countermeasure -->
+See the ASVspoof 5 overview paper (Wang et al., 2024, [arXiv:2408.08739](https://arxiv.org/abs/2408.08739); dataset released at Interspeech 2024, with crowdsourced data from ~2,000 speakers and a track for adversarial attacks on top of spoof / deepfake detection) for the current methodology; confirm which release is current before training a countermeasure.
 
 ## Speaker verification baseline
 
@@ -73,7 +73,7 @@ For the deeper deepfake-detection problem (audio that is not necessarily targete
 - **ID R&D IDVoice / IDLive Face** — voice-biometric + anti-spoof. [idrnd.ai](https://www.idrnd.ai/).
 - **Microsoft Azure Video Indexer deepfake detection** — audio support included in the broader toolkit.
 
-Treat these as detection layers, not oracles. Current research consistently shows detection accuracy degrades against *unseen* TTS systems; the arms race is live. See the [Deepfake-Eval 2024](https://arxiv.org/abs/2403.12775) paper and the [In-the-Wild](https://arxiv.org/abs/2203.16263) benchmark for the kind of domain shift that matters. <!-- needs-research: cite the most recent cross-dataset benchmark at the time of deployment -->
+Treat these as detection layers, not oracles. Current research consistently shows detection accuracy degrades against *unseen* TTS systems; the arms race is live. See the [Deepfake-Eval-2024](https://arxiv.org/abs/2503.02857) in-the-wild benchmark (AUC drops ~48% for audio models versus prior benchmarks), [XMAD-Bench](https://arxiv.org/abs/2506.00462) for a cross-domain multilingual audio deepfake evaluation, and the [In-the-Wild](https://arxiv.org/abs/2203.16263) benchmark for the kind of domain shift that matters; re-check for newer cross-dataset benchmarks at deployment time.
 
 ## Outbound — audio watermarking
 

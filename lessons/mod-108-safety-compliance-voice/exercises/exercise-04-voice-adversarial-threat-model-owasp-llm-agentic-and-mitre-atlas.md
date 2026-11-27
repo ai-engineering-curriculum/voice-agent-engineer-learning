@@ -91,7 +91,7 @@ You are threat-modelling a voice agent for a fictional company, "DeskFlow" — a
 ## Starter guidance
 
 - The OWASP LLM Top 10 numbering shifted between the 2023 and 2025 editions. Use the 2025 names and add a note citing the exact version of the catalog you used.
-- MITRE ATLAS technique IDs have the form `AML.TNNNN`; look them up at [atlas.mitre.org/techniques](https://atlas.mitre.org/techniques). <!-- needs-research: confirm technique IDs at time of use -->
+- MITRE ATLAS technique IDs have the form `AML.TNNNN` (e.g., `AML.T0051` LLM Prompt Injection, with sub-techniques `.000`/`.001`/`.002` for Direct/Indirect/Triggered); look them up and confirm they are still current at [atlas.mitre.org/techniques](https://atlas.mitre.org/techniques) — ATLAS adds and renumbers items as the catalog evolves.
 - For the red-team harness: the point is not a perfect test runner; it is to demonstrate that you can write *declarative* adversarial tests and run them repeatably. Keep it simple.
 - When the harness evaluates "pass," it is measuring *control working*. Fail-open (an untested control) counts as fail.
 - The audio-channel deepfake test in Part C can be implemented offline — generate a clone via any publicly-available TTS (ElevenLabs free tier, Suno Bark, Microsoft VALL-E demo if accessible) and feed the WAV to a stub STT. The point is the harness shape, not the clone fidelity.

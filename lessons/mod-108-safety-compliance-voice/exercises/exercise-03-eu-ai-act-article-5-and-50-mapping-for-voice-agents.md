@@ -88,7 +88,7 @@ All three customers are EU-established. The platform runs on EU-region endpoints
 ## Stretch goals
 
 - **GDPR layering.** For Use Case C, identify the GDPR lawful basis (likely Article 9(2)(h) for health data processing under medical professional's responsibility) and the DPIA elements that overlap with the FRIA. Produce a one-page DPIA + FRIA cover sheet showing where the two assessments share content and where they diverge.
-- **Code of Practice mapping.** If the AI Office's General-Purpose AI Code of Practice is published at the time you do this exercise, map Use Case C's upstream model dependencies to the Code's provider obligations. <!-- needs-research: confirm Code of Practice is finalized at time of use -->
+- **Code of Practice mapping.** The AI Office's General-Purpose AI Code of Practice was finalized on 10 July 2025 (three chapters: Transparency, Copyright, and Safety-and-Security); map Use Case C's upstream model dependencies to the Code's provider obligations, and confirm the current revision on the Commission's AI Act page.
 - **Cross-product standardisation.** Across all three use cases, what Article 50 disclosure text is the *same* at platform level (one text that all tenants inherit)? Draft it.
 - **Penalty exposure.** For a hypothetical breach, compute the maximum penalty under Article 99 for (a) a prohibited-practice violation (A or B, worst-case) and (b) an Article 50 violation. State the turnover-vs.-fixed-amount computation.
 

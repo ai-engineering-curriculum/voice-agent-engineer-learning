@@ -71,7 +71,7 @@ You are shipping an outbound voice agent for a (fictional) subscription auto-ins
 ## Starter guidance
 
 - Use a real statutory reading. The four elements are at [47 CFR 64.1200(f)(9)](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200). Quote the regulation in your justification; do not paraphrase.
-- The 1:1 consent rule (89 FR 5098) was vacated in *Insurance Marketing Coalition v. FCC* (11th Cir. Jan 2025); assume the pre-1:1 regime is in force. Variant B is therefore allowed *if the partner list is specific and the consent text is clear about each seller*. Verify current state before building. <!-- needs-research: confirm current regulatory status at the time of use -->
+- The 1:1 consent rule (89 FR 5098) was vacated in *Insurance Marketing Coalition Ltd. v. FCC*, No. 24-10277 (11th Cir. Jan. 24, 2025); assume the pre-1:1 regime is in force. Variant B is therefore allowed *if the partner list is specific and the consent text is clear about each seller*. The FCC has since continued to issue successor rulemakings on robocall revocation and consent, so verify current state at [FCC Docket 02-278](https://www.fcc.gov/ecfs/search/search-filings/results?limit=25&proceedings_name=02-278) before building.
 - For the RND, assume the FCC-contracted service at [reassigned.us](https://www.reassigned.us/) with the 15-day safe-harbour cache window.
 - For the "Scam Likely" labeller check, assume you query three labellers (First Orion, Hiya, TNS) via a reputation-aggregator provider.
 - Local time inference from area code is defensible under FCC guidance; mobile portability makes it imperfect. Note the limitation.

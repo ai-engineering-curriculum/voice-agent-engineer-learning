@@ -56,7 +56,7 @@ Store at least:
 
 The hash and the rendered text matter because the FCC's 2024 "1:1 consent" rule (currently stayed; see note below) and the state FTSA-family statutes allow the plaintiff to demand the *exact text* the consumer saw.
 
-> **Status note on 1:1 consent.** The FCC's *Closing the Lead Generator Loophole* rule (89 FR 5098, published January 25, 2024) would have required consent to be given to *one seller at a time*, not a broad lead-generator "network of partners." The rule was vacated by the Eleventh Circuit in *Insurance Marketing Coalition v. FCC* in January 2025, so the pre-2024 broader-consent-per-opt-in regime remains in effect at federal level as of the time this module is authored. Verify current status at [FCC Docket 02-278](https://www.fcc.gov/ecfs/search/search-filings/results?limit=25&proceedings_name=02-278) before building new flows. <!-- needs-research: confirm docket status and any successor rulemaking at the time of use -->
+> **Status note on 1:1 consent.** The FCC's *Closing the Lead Generator Loophole* rule (89 FR 5098, published January 25, 2024) would have required consent to be given to *one seller at a time*, not a broad lead-generator "network of partners." The rule was vacated by the Eleventh Circuit in *Insurance Marketing Coalition Ltd. v. FCC*, No. 24-10277 (11th Cir. Jan. 24, 2025), days before its effective date, so the pre-2024 broader-consent-per-opt-in regime remains in effect at federal level. Verify current status at [FCC Docket 02-278](https://www.fcc.gov/ecfs/search/search-filings/results?limit=25&proceedings_name=02-278) before building new flows — the FCC has continued to issue successor rulemakings on robocall revocation and consent.
 
 ## Revocation
 
@@ -99,7 +99,7 @@ Operational pattern:
 2. Before each outbound call, call the RND API with the number and `consent_valid_from`. If the RND reports a reassignment date *after* `consent_valid_from`, do not place the call; suppress the number.
 3. Cache the response by `(number, consent_valid_from)` for up to 15 days per safe-harbour rules.
 
-The query is \$0.0002 per number at wholesale as of 2024; the cost of one TCPA class settlement pays for roughly 10 billion queries. <!-- needs-research: confirm current per-query fee at the time of authoring the agent -->
+The RND is sold in tiered subscriptions (roughly fractions of a cent per query at enterprise volume, higher at low volume — see the current rate card at [reassigned.us](https://www.reassigned.us/)); the cost of one TCPA class settlement pays for enormous query volumes, so cost is not a reason to skip the check.
 
 ## Call labelling
 
@@ -132,7 +132,7 @@ This is a lot of gates. Nearly all of them exist today in off-the-shelf outbound
 - State TCPA mini-statutes — Florida Telephone Solicitation Act (§ 501.059), Washington Commercial Electronic Mail Act, Oklahoma TCPA, New York TCPA — several of which are significantly stricter than the federal rule. If you dial into those states, add a state-specific gate.
 - Marketing-SMS (10DLC, Toll-Free Verification, A2P registration). The Campaign Registry governs that; it's a separate ecosystem.
 - International outbound dialling — UK PECR and Ofcom rules are in Chapter 4; dialling into Canada invokes CRTC's unsolicited-telecommunications rules, which this module does not cover.
-- The AI-disclosure question. There is no federal TCPA disclosure requirement that the voice is AI *per se* — that obligation lives in the EU AI Act Article 50 (Chapter 3), and in a handful of state bills still landing. <!-- needs-research: track state AI-disclosure bills before authoring a US-only call-opening -->
+- The AI-disclosure question. There is no federal TCPA disclosure requirement that the voice is AI *per se* — that obligation lives in the EU AI Act Article 50 (Chapter 3), and in state laws such as California AB 2905 (effective January 1, 2025), which requires robocalls using an AI-generated or significantly AI-altered voice to disclose that fact at the start of the call, and Utah SB 149 (2024, as narrowed by SB 226 in 2025), which requires disclosure of generative-AI use on request and proactive disclosure in regulated occupations. Check for new state bills before authoring a US-only call-opening.
 
 ## Summary
 
