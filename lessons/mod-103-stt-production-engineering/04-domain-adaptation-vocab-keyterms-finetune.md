@@ -93,10 +93,10 @@ What fine-tuning is: retraining some or all of the ASR model's parameters on you
 Where it's available as a managed product:
 
 - **Azure Custom Speech** — upload audio + transcripts, train, host. ([Azure Custom Speech](https://learn.microsoft.com/azure/ai-services/speech-service/custom-speech-overview).)
-- **Google Cloud STT model adaptation at scale** — beyond phrase sets, the broader model-tuning surface. <!-- needs-research: confirm current managed-fine-tune surface for Google STT v2 Chirp at author time; the offerings here have shifted meaningfully between releases -->
+- **Google Cloud Speech-to-Text custom speech models** — audio + transcript fine-tuning from `latest_long` as the base model across a limited locale set; Chirp 2 / Chirp 3 themselves do not currently expose audio-based fine-tuning and rely on model adaptation. ([Custom Speech-to-Text models](https://cloud.google.com/speech-to-text/docs/custom-speech-models).)
 - **AWS Transcribe Custom Language Models (CLM)** — text-only corpus to adapt the decoder's language model; no audio training. ([AWS Transcribe CLM](https://docs.aws.amazon.com/transcribe/latest/dg/custom-language-models.html).)
-- **AssemblyAI custom model training** — a vendor-managed service for fine-tuning on your data. <!-- needs-research: AssemblyAI custom-training availability and SKU names at author time -->
-- **Deepgram** — the current product tier for domain fine-tuning. <!-- needs-research: Deepgram custom-model offering at author time; feature set has evolved across Nova generations -->
+- **AssemblyAI** — does not currently expose a self-serve custom-model training SKU; the vendor's recommended path is Keyterms Prompting + `word_boost` on top of their universal models. ([Do I need a custom speech recognition model?](https://www.assemblyai.com/blog/do-i-need-a-custom-speech-recognition-model).)
+- **Deepgram** — Enterprise-tier custom models trained on your data and referenced by a per-account model UUID at inference; Nova-3 additionally exposes self-serve Keyterm Prompting as a lighter-weight adaptation path. ([Deepgram model options](https://developers.deepgram.com/docs/model); [Keyterm Prompting docs](https://developers.deepgram.com/docs/keyterm).)
 - **Self-hosted Whisper / NeMo / wav2vec-2** — DIY on your own infrastructure.
 
 When to reach for a fine-tune:
@@ -109,8 +109,8 @@ When to reach for a fine-tune:
 
 Fine-tuning, when it's more than a managed-service "upload audio + transcripts" button, is a peer handoff. The roles you work with:
 
-- **`fine-tuning-engineer`** (L30, in the sibling `fine-tuning-engineer-learning` curriculum) — owns the fine-tune: selecting the base model, configuring the training run, hyperparameter sweeping, evaluation against your acceptance threshold, shipping the artefact. <!-- needs-research: confirm canonical fine-tuning-engineer-learning repo URL at author time -->
-- **`training-pipeline-engineer`** (L35, sibling curriculum) — owns the training infrastructure: distributed training, dataset ETL, checkpoint management, evaluation harness, continuous training cadences. <!-- needs-research: confirm canonical training-pipeline-engineer-learning repo URL at author time -->
+- **`fine-tuning-engineer`** (L30, in the sibling [`fine-tuning-engineer-learning`](https://github.com/ml-engineering-curriculum/fine-tuning-engineer-learning) curriculum) — owns the fine-tune: selecting the base model, configuring the training run, hyperparameter sweeping, evaluation against your acceptance threshold, shipping the artefact.
+- **`training-pipeline-engineer`** (L35, sibling [`training-pipeline-engineer-learning`](https://github.com/ml-engineering-curriculum/training-pipeline-engineer-learning) curriculum) — owns the training infrastructure: distributed training, dataset ETL, checkpoint management, evaluation harness, continuous training cadences.
 
 Rule: if it's a one-off fine-tune against an existing base model, it's usually `fine-tuning-engineer`. If it's a continuous training loop that runs against streaming new labelled data on your own infra, it's `training-pipeline-engineer`.
 
@@ -151,7 +151,7 @@ Hand this document across, not Slack messages. The quality of the fine-tune is b
 
 Even with a fine-tuned model, the pipeline-engineering work remains yours:
 
-- **Serving the model** (self-hosted) — GPU scheduling, inference runtime, autoscaling. Shared with `ml-platform-engineer` for the fleet side. <!-- needs-research: confirm canonical ml-platform-engineer role in curriculum at author time -->
+- **Serving the model** (self-hosted) — GPU scheduling, inference runtime, autoscaling. Shared with [`ai-infra-inference-engineer`](https://github.com/AI-Infra-Curriculum/ai-infra-inference-engineer-learning) (peer, L35) for the serving-layer side.
 - **Observability** on the fine-tuned model — WER drift, confidence drift, latency drift. Module 112.
 - **Re-tuning triggers** — when WER drifts past a threshold or new vocabulary appears, you schedule the next fine-tune cycle. This is where `training-pipeline-engineer`'s continuous-training work meshes with your observability loop.
 - **Keyterm lists and prompting** still apply on top of a fine-tuned model — they're cheaper than another fine-tune and compose with it.

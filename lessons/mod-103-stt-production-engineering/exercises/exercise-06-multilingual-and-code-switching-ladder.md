@@ -47,7 +47,7 @@ This is the Chapter 6 skill applied to concrete evidence, not a vendor-claim sum
 
 8. Prepare 10 code-switched utterances. These can be:
    - Self-recorded (easiest): record yourself saying 10 short sentences that mix two languages. E.g. "I'd like to transfer cincuenta euros to my savings account." A bilingual colleague is a huge help here.
-   - Sampled from a real code-switching dataset. The SEAME corpus (Mandarin-English) and the ArzEn corpus (Arabic-English) are the usual references. <!-- needs-research: confirm current, licensable code-switching corpora at author time; some are research-only -->
+   - Sampled from a real code-switching dataset. The SEAME corpus (Mandarin-English, LDC-licensed) and the ArzEn / ArzEn-ST corpora (Egyptian Arabic-English; ArzEn-ST is CC BY 4.0) are the usual references — check each corpus's licence before incorporating it into a commercial training or evaluation set.
 9. Score each utterance with:
    - **Model A (Whisper)** with language set to `auto` (let it detect).
    - **Model A (Whisper)** with language pinned to the dominant language.

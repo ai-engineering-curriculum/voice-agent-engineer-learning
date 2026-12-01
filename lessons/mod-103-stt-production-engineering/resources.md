@@ -51,8 +51,8 @@ Primary sources only. Cite these in your work; reach for secondary tutorials onl
 ### Code-switching
 
 - **SEAME** — Mandarin-English code-switching corpus; LDC-licensed. See [Dong-Chul Lyu et al., 2010](https://www.isca-archive.org/interspeech_2010/lyu10_interspeech.pdf).
-- **ArzEn** — Egyptian Arabic–English code-switching; dataset at [github.com/munakhoury/ArzEn](https://github.com/munakhoury/ArzEn) and successors. <!-- needs-research: confirm the current canonical ArzEn distribution and licence at author time -->
-- **MERLIon CCS Challenge 2023** — English–Mandarin code-switching; organiser's resources. <!-- needs-research: confirm current MERLIon artefact URL at author time -->
+- **ArzEn** — Egyptian Arabic–English code-switching; corpus home at [sites.google.com/view/arzen-corpus](https://sites.google.com/view/arzen-corpus/home); the ArzEn-ST three-way speech-translation extension ([Hamed et al., 2022](https://arxiv.org/abs/2211.12000)) is distributed under CC BY 4.0.
+- **MERLIon CCS Challenge 2023** — English–Mandarin code-switching; organiser's site at [sites.google.com/view/merlion-ccs-challenge](https://sites.google.com/view/merlion-ccs-challenge) with development and evaluation sets published via DR-NTU ([doi.org/10.21979/N9/ANXS8Z](https://doi.org/10.21979/N9/ANXS8Z)).
 
 ## Core ASR research (reading list, not reimplement)
 
@@ -117,10 +117,10 @@ Primary sources only. Cite these in your work; reach for secondary tutorials onl
 
 ## Reference tracks on the ladder (for the boundary chapter)
 
-- **nlp-engineer (L30)** — the AI-engineering-curriculum role that owns ASR model architecture internals, pretraining, representation extraction. <!-- needs-research: confirm the canonical nlp-engineer-learning repo URL at author time -->
-- **model-evaluation-engineer (L30)** — owns benchmark methodology, significance testing, calibration-at-depth, judge design. <!-- needs-research: confirm the canonical model-evaluation-engineer-learning repo URL at author time -->
-- **fine-tuning-engineer (L30)** — owns ASR fine-tuning as a modelling task. <!-- needs-research: confirm the canonical fine-tuning-engineer-learning repo URL at author time -->
-- **training-pipeline-engineer (L35)** — owns training infrastructure, continuous training cadences. <!-- needs-research: confirm the canonical training-pipeline-engineer-learning repo URL at author time -->
+- **nlp-engineer (L30)** — [`ml-engineering-curriculum/nlp-engineer-learning`](https://github.com/ml-engineering-curriculum/nlp-engineer-learning); owns ASR model architecture internals, pretraining, representation extraction.
+- **model-evaluation-engineer (L30)** — [`ml-engineering-curriculum/model-evaluation-engineer-learning`](https://github.com/ml-engineering-curriculum/model-evaluation-engineer-learning); owns benchmark methodology, significance testing, calibration-at-depth, judge design.
+- **fine-tuning-engineer (L30)** — [`ml-engineering-curriculum/fine-tuning-engineer-learning`](https://github.com/ml-engineering-curriculum/fine-tuning-engineer-learning); owns ASR fine-tuning as a modelling task.
+- **training-pipeline-engineer (L35)** — [`ml-engineering-curriculum/training-pipeline-engineer-learning`](https://github.com/ml-engineering-curriculum/training-pipeline-engineer-learning); owns training infrastructure, continuous training cadences.
 
 ## Citation hygiene
 
