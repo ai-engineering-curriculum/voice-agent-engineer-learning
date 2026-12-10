@@ -123,7 +123,7 @@ Primary sources only. Cite these in your work; reach for secondary tutorials onl
 
 - **W3C WebRTC Stats** — [W3C spec](https://www.w3.org/TR/webrtc-stats/). (Also listed above.)
 - **chrome://webrtc-internals docs (Chrome developer site)** — [chromium.googlesource.com/external/webrtc/+/HEAD/g3doc/native-code/webrtc-internals.md](https://chromium.googlesource.com/external/webrtc/+/HEAD/g3doc/native-code/webrtc-internals.md).
-- **about:webrtc (Firefox docs)** — [firefox-source-docs.mozilla.org/dom/media/webrtc/Debugging.html](https://firefox-source-docs.mozilla.org/dom/media/webrtc/Debugging.html). <!-- needs-research: confirm current canonical URL for Firefox about:webrtc documentation at authoring time -->
+- **about:webrtc (Firefox docs)** — [source.firefox.dev/docs/contributing/debugging/debugging_webrtc_calls.html](https://source.firefox.dev/docs/contributing/debugging/debugging_webrtc_calls.html).
 - **Prometheus** — [prometheus.io/docs](https://prometheus.io/docs/).
 - **OpenTelemetry** — [opentelemetry.io/docs](https://opentelemetry.io/docs/).
 - **Grafana** — [grafana.com/docs](https://grafana.com/docs/).

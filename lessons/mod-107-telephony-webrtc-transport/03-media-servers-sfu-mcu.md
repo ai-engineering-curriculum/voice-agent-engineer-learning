@@ -39,7 +39,7 @@ The exception: if you need to deliver a **single mixed stream** to a PSTN leg (o
 - **[livekit.io](https://livekit.io/)** — open source (Apache 2) with a hosted cloud. Go server, Agents framework in Python / Node.
 - **Why it shows up in voice-agent stacks:** [LiveKit Agents](https://docs.livekit.io/agents/) ships a Python framework that wires STT → LLM → TTS on top of a LiveKit room; the room is both the WebRTC transport *and* the control plane the agent participates in.
 - **Native SIP ingress / egress:** [LiveKit SIP](https://docs.livekit.io/sip/) terminates SIP calls as participants in a room.
-- **Deployment story:** regional clusters you register with the control plane; clients connect to the nearest; rooms are home-region unless you enable [room cascading](https://docs.livekit.io/home/cloud/cloud-architecture/) (cloud) or set up federation (self-hosted). <!-- needs-research: verify current cascading / federation terminology against latest LiveKit docs -->
+- **Deployment story:** regional clusters you register with the control plane; clients connect to the nearest; LiveKit Cloud rooms span regions over a [globally distributed mesh](https://docs.livekit.io/intro/cloud/) (one room, many edge nodes); [self-hosted multi-region](https://docs.livekit.io/home/self-hosting/distributed/) works but each room lives on a single node.
 
 ### Daily
 
@@ -94,12 +94,12 @@ For voice agents the two decisions are: (1) **where does the agent worker run?**
 
 Chapter 1 introduced TURN. Here's what it actually costs:
 
-- **Bandwidth.** 32 kbps Opus mono, both directions, for one hour of call ≈ 29 MB in and 29 MB out = 58 MB per call-hour relayed. Egress from cloud is typically $0.08–$0.12 / GB; call it ~$0.005 per relayed call-hour. <!-- needs-research: cite current major-cloud egress pricing at authoring time -->
+- **Bandwidth.** 32 kbps Opus mono, both directions, for one hour of call ≈ 29 MB in and 29 MB out = 58 MB per call-hour relayed. Egress from cloud to the internet is roughly $0.09 / GB on [AWS us-east-1](https://aws.amazon.com/ec2/pricing/on-demand/#Data_Transfer) and comparable on GCP and Azure (with tiered discounts above tens of TB); call it ~$0.005 per relayed call-hour.
 - **Concurrency.** Hosted TURN services (Twilio, Xirsys, Metered) bill either per GB or per concurrent session. Rates vary by provider; compare against self-hosted `coturn` plus your cloud egress.
 - **TCP/TLS fallback cost.** TURN over UDP is cheap; TURN over TCP on 443 is more expensive because the server holds TCP state. TURN over TLS on 443 is required for users behind corporate firewalls that only allow HTTPS.
 - **Geographic placement.** A TURN server across the WAN from the user adds latency just like an SFU does. Deploy TURN per region.
 
-Order-of-magnitude rule for sizing: assume **10–25 % of calls will relay through TURN** on the open internet, higher on enterprise or mobile networks. For a deployment doing 100k call-hours / month, that's 10k–25k relayed hours × 58 MB ≈ 580 GB–1.45 TB of relayed audio traffic, ~$50–$175 at typical egress prices, and bandwidth charges can swamp that for video. <!-- needs-research: cite a public measurement of TURN usage share from a current WebRTC provider -->
+Order-of-magnitude rule for sizing: public WebRTC-community estimates put consumer TURN-relay share in the single-to-low-double-digit percent range, meaningfully higher on enterprise or cellular traffic — but relay share is a property of *your* user base, so measure yours. For a deployment doing 100k call-hours / month at a 10–25 % relay share, that's 10k–25k relayed hours × 58 MB ≈ 580 GB–1.45 TB of relayed audio traffic, ~$50–$175 at typical egress prices, and bandwidth charges can swamp that for video.
 
 ## Recording, transcription, and the server-side bot seam
 
@@ -118,7 +118,7 @@ The question "where does my bot live?" is usually answered "as a participant in 
 2. **Does it have native SIP ingress?** If you need PSTN, the SFU should either terminate SIP directly (LiveKit SIP, Janus SIP plugin) or there must be a well-documented bridge.
 3. **Does it support regional deployment with cascading?** Hosted: usually yes. Self-hosted: check.
 4. **What are the agent-framework hooks?** LiveKit Agents, Pipecat on Daily, custom code on Janus/Pion. The hook is what makes the SFU usable from the voice-agent code rather than usable only from a browser.
-5. **What is the pricing model?** Per-participant-minute (most hosted), per-GB (TURN-heavy), flat server (self-hosted). The economics flip around 10–50 kMAU, depending on vendor. <!-- needs-research: confirm current pricing tiers against vendor pages at authoring time -->
+5. **What is the pricing model?** Per-participant-minute (most hosted), per-GB (TURN-heavy), flat server (self-hosted). At some usage threshold the economics flip from hosted-is-cheaper to self-hosted-is-cheaper; model it against the current rate card of the vendor you're comparing to rather than assuming a crossover point.
 
 ## Summary
 

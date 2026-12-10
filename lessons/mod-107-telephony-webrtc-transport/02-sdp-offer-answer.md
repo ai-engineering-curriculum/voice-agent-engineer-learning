@@ -172,7 +172,7 @@ That emits SDP with only Opus; no string surgery.
 - **"The call connects but there's no audio."** Nine times out of ten this is a direction mismatch (both sides `sendonly`, or one side `inactive`). Print `a=sendrecv`-style lines first.
 - **"Audio sounds bad after a while."** Congestion-control dropped the bitrate below your `minptime`-implied floor, or the browser disabled FEC when loss dropped. The runtime stats (Chapter 7) will show this.
 - **"My server-side peer offers G.722 and the browser chooses it instead of Opus."** Browsers prefer the first codec in the offer; if your server lists G.722 before Opus in `m=`, you'll get G.722. Reorder.
-- **"My call works in Chrome but not Firefox."** Historically the two browsers differ in how aggressively they normalise SDP (BUNDLE, unified-plan, msid semantics). Current browsers converge on unified-plan; older code that assumed plan-b still breaks. <!-- needs-research: confirm whether any production browser as of the current Chromium / Firefox release still runs plan-b by default; last known removal was Chrome M93 -->
+- **"My call works in Chrome but not Firefox."** Historically the two browsers differ in how aggressively they normalise SDP (BUNDLE, unified-plan, msid semantics). All major browsers now use unified-plan exclusively — Chrome removed Plan B in [M93 (Aug 2021)](https://groups.google.com/g/discuss-webrtc/c/UBtZfawdIAA/m/-UVQQcubBQAJ) and has ignored `sdpSemantics: 'plan-b'` since M102; Firefox and Safari never shipped Plan B. Legacy code written against Plan B still breaks.
 
 ## Summary
 

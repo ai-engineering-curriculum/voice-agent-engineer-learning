@@ -181,13 +181,13 @@ The browser debugging tool: open `chrome://webrtc-internals` in a new tab while 
 - The ICE candidate pairs, including which were tried and rejected.
 - The createOffer/createAnswer legalese and errors.
 
-Hit **"Create Dump"** to save a JSON blob you can share in an incident post-mortem. This is the single most useful WebRTC debugging artefact in Chrome. Firefox's equivalent is `about:webrtc`. <!-- needs-research: confirm current path and features of `chrome://webrtc-internals` and `about:webrtc` against latest releases at authoring time -->
+Expand the **Create Dump** section and click "Download the 'webrtc-internals dump'" to save a JSON blob you can share in an incident post-mortem — the same panel also lets you toggle diagnostic packet and audio recordings. This is the single most useful WebRTC debugging artefact in Chrome. Firefox's equivalent is [`about:webrtc`](https://source.firefox.dev/docs/contributing/debugging/debugging_webrtc_calls.html).
 
 ## Server-side stats
 
 The browser is one of two endpoints. Your media server has its own view:
 
-- **LiveKit** exposes [Analytics API](https://docs.livekit.io/home/analytics/) and emits per-participant quality webhooks. <!-- needs-research: verify current analytics API path and semantics against latest LiveKit docs -->
+- **LiveKit** exposes an [Analytics API](https://docs.livekit.io/deploy/admin/analytics-api/) (Scale plan or higher) that returns per-session participant, bandwidth, and connection-quality data, and emits per-participant quality webhooks.
 - **Daily** exposes per-call quality metrics via its API.
 - **Pion / aiortc**: expose their own stats interfaces at the library level.
 - **Janus** has an `admin` HTTP API with per-session packet counters.

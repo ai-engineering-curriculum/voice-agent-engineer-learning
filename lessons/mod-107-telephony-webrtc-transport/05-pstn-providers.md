@@ -24,7 +24,7 @@ There are also **CPaaS-adjacent providers** (Bandwidth, Telnyx, Signalwire) that
 
 ### 1. Latency to region
 
-A call from the UK → US provider → UK user is ~160 ms RTT on the carrier leg alone before you've done anything. Pick a provider with points of presence (PoPs) in your users' region. Twilio, Vonage, Sinch are global; Amazon Connect and Azure Communication map to AWS / Azure regions; Plivo is strongest in India + US; Zoom Phone's PoP map is tied to Zoom's data-center footprint. <!-- needs-research: confirm current PoP coverage per provider at authoring time -->
+A call from the UK → US provider → UK user is ~160 ms RTT on the carrier leg alone before you've done anything. Pick a provider with points of presence (PoPs) in your users' region. Twilio, Vonage, and Sinch publish global edge-location maps (see e.g. [Twilio Edge Locations](https://www.twilio.com/docs/global-infrastructure/edge-locations)); Amazon Connect and Azure Communication map to AWS / Azure regions; other CPaaS providers list their own PoP footprints, which vary over time — check each provider's current PoP page before committing.
 
 Practical test: provision a number in the target region, call it from the region, measure one-way audio latency with a timed test tone. Repeat across time of day.
 
@@ -37,7 +37,7 @@ If you're placing calls (outbound), you cannot just dial E.164 numbers. The rule
 - **US local 10-digit: [A2P 10DLC](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc)** registration, primarily for SMS but relevant because voice-agent numbers often need SMS too.
 - **EU: GDPR for call recording consent** (next chapter); carrier KYC requirements per country.
 - **India: [TRAI DLT](https://www.plivo.com/docs/sms/getting-started/dlt/)** registration of templates and sender IDs, though this is SMS-side; voice regulations differ.
-- **Country-specific caller-ID rules.** Many European carriers strip caller-ID on international originations if the number isn't local. France and Germany now enforce "originating CLI must be a France/Germany number" for domestic deliveries. <!-- needs-research: confirm current CLI enforcement rules per country at authoring time -->
+- **Country-specific caller-ID rules.** Many European carriers strip or mask caller-ID on international originations if the number isn't authenticated. [ARCEP in France](https://en.arcep.fr/news/press-releases/view/n/numbering-plan-021225.html) requires operators to mask French mobile numbers on incoming international calls where origin authentication fails (from 1 January 2026). Germany's Telecommunications Act (TKG) prohibits deliberate CLI spoofing and German carriers hide unverified domestic numbers arriving over international routes. Rules vary by country and change often; check with your provider's compliance team before shipping.
 
 The provider abstracts most of this *if* you register the required paperwork through their portal. Budget days-to-weeks of lead time for toll-free verification and 10DLC on a new deployment.
 
@@ -49,7 +49,7 @@ Order of magnitude (US local, as of recent years — check current pricing):
 - Outbound: $0.013 / min
 - Toll-free inbound: $0.022 / min
 
-International termination rates vary wildly — $0.02/min for most of Europe, $0.10-$0.50/min for parts of Africa and Central Asia. If you expect meaningful international traffic, compare at least two providers. <!-- needs-research: cite each provider's current rate card at authoring time -->
+International termination rates vary wildly by destination country — low-cent/min for well-interconnected European destinations, up to dollars/min for some African and Central Asian destinations. Always compare published rate cards (e.g. [Twilio Voice pricing](https://www.twilio.com/en-us/voice/pricing), [Telnyx Voice pricing](https://telnyx.com/pricing/voice)) for the exact destinations you expect traffic to, and benchmark at least two providers.
 
 The arithmetic of **who pays whom** is worth internalising:
 
@@ -107,7 +107,7 @@ The ones you care about are the ones that let you correlate the provider's view 
 | Want LLM-first integration bundled | Twilio ConversationRelay |
 | Want to own the SFU, use the provider as a SIP trunk only | Telnyx, SignalWire, Bandwidth (or any Elastic SIP Trunking SKU) |
 
-<!-- needs-research: validate this decision table against current provider feature parity at authoring time -->
+Provider feature parity shifts regularly (ConversationRelay-style LLM bundles, native SIP egress, regional coverage); treat this table as a starting point and reconfirm each row against the vendor's current docs before committing.
 
 ## The provider-abstraction choice, revisited
 

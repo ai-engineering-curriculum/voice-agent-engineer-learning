@@ -123,12 +123,11 @@ LiveKit, Pipecat, and provider abstractions all have patterns for this. It is no
 Recording is where the compliance axis meets the engineering axis. The rules vary dramatically by jurisdiction:
 
 - **US federal "one-party consent"** — recording legal if any participant (including the recorder) consents. Permissive floor.
-- **US "two-party consent" states** (California, Florida, Illinois, Maryland, Massachusetts, Montana, Nevada, New Hampshire, Pennsylvania, Washington) — all parties must be notified before recording; in some states, affirmative consent is required.
+- **US "two-party" / all-party consent states** — roughly a dozen states (commonly cited: California, Connecticut, Florida, Illinois, Maryland, Massachusetts, Michigan, Montana, Nevada, New Hampshire, Pennsylvania, Washington) require that all parties be notified before recording; some require affirmative consent, and the list and its interpretation shift with court rulings. Confirm the current rule for every state you call into against a current legal reference (e.g. the [Reporters Committee's state-by-state guide](https://reporterscommittee.org/reporters-recording-guide/)) before rolling out recording.
 - **EU: GDPR** — call recording is "processing of personal data." You need a lawful basis (consent, legitimate interest, contract) and must disclose the recording, the purpose, and the retention period.
 - **UK: UK GDPR + PECR** — essentially the same shape as EU GDPR.
 - **PCI DSS** — if the call captures cardholder data, specific DSS requirements apply (don't record the CVV, encrypt stored recordings, restrict access).
 - **HIPAA** — if the call captures Protected Health Information, BAAs are needed with every vendor that stores the recording.
-- <!-- needs-research: confirm current status of recording-consent laws in each jurisdiction at authoring time; this area changes with court rulings -->
 
 The engineering implications:
 

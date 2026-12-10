@@ -130,7 +130,7 @@ TURN is engaged when neither host nor srflx candidates can reach the peer. The u
 - **Corporate firewalls** that block outbound UDP entirely (TURN over TCP/443 or TURN over TLS/443 is the workaround — same spec, different transport).
 - **Carrier-grade NAT** on cellular — the mobile device doesn't have a reachable srflx.
 
-In practice, expect [10–20 %] of your calls to relay through TURN on the open internet, and 100 % behind enterprise networks that forbid outbound UDP. <!-- needs-research: cite a current measured figure from a public WebRTC deployment (Daily, LiveKit, Twilio report blog posts) -->
+In practice, a meaningful minority of calls on the open internet relay through TURN, and essentially 100 % of calls behind enterprise networks that forbid outbound UDP do. The actual share is a property of your user base (consumer vs enterprise, wifi vs cellular, geography) — measure it from `getStats()` rather than planning from an industry average.
 
 ### Trickle ICE
 
