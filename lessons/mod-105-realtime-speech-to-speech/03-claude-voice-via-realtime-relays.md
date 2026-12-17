@@ -20,7 +20,7 @@ The practical consequence is that **"use Claude for voice" means "pick a realtim
 2. **LiveKit Agents** with its Anthropic plugin (WebRTC-first, open-source + hosted).
 3. **Pipecat** with its Anthropic plugin (open-source framework, bring-your-own-deployment).
 
-<!-- needs-research: confirm Anthropic's current recommended voice-partner list at author time; the roster moves -->
+The partner roster shifts — new entrants and hosted wrappers (Vapi, Retell, Bland, Ultravox, and similar) appear and reshuffle year over year — so re-verify against Anthropic's partner page and docs before you commit a stack choice.
 
 ## The realtime-relay pattern
 
@@ -105,7 +105,7 @@ What swappable looks like, concretely:
 
 - **Latency parity, not perfect portability.** Model families differ in TTFB and tokens-per-second. When you swap Claude for GPT, verify the pipeline still hits its latency budget; in some cases the right answer is "Claude for the chatty turn, GPT for the tool-heavy turn," orchestrated by a routing layer above the adapters.
 
-- **Model version pinning.** Every provider has a `model` string; expose it in your config so a canary / rollout can hold a specific version while the next tier moves forward. Anthropic model IDs change on a predictable cadence; see the Anthropic model-migration patterns (`claude-api` skill) for how to shift between 4.6 → 4.7 → 4.8 without surprises. <!-- needs-research: confirm current Claude model IDs and any voice-capable surface at author time -->
+- **Model version pinning.** Every provider has a `model` string; expose it in your config so a canary / rollout can hold a specific version while the next tier moves forward. Anthropic rotates IDs on a predictable cadence (current defaults as of late 2026 are the Opus/Sonnet/Haiku 5.x line, e.g. `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`; older 4.x IDs remain callable for pinning). None of these expose a first-party realtime-audio surface — they are text/tool-use models invoked through the Messages API, which is what the relay stacks call. See the Anthropic model-migration patterns (`claude-api` skill) for how to shift generations without surprises.
 
 The point is not that you will actually swap providers weekly. The point is that the architecture **lets you**, so you can price-shop, feature-shop, and compliance-shop without a quarter of migration work. Teams that ship without this abstraction find themselves locked into whichever provider they prototyped on; the lock is not about code, it is about conversation-history format drift and tool-call shape divergence that quietly spreads through the codebase.
 

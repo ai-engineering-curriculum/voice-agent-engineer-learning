@@ -61,7 +61,7 @@ Mimi is the paired neural codec: compression down to ~1.1 kbit/s while remaining
 ### The trade-offs
 
 - **Self-hosted only.** No managed API. You own the inference stack — GPU, deployment region, capacity planning, observability. The Moshi codebase runs on one or a few GPUs per concurrent session; scaling to thousands of concurrent sessions is a real infrastructure problem.
-- **English-first.** As of this writing, Moshi is strongest in English; Kyutai has released multilingual variants, but coverage is far below managed models. <!-- needs-research: confirm current Moshi multilingual variants at author time -->
+- **English-first, with French as the other first-class language.** Kyutai is a French lab and has shipped bilingual EN/FR releases (with code-switching multilingual checkpoints extending to Spanish and German on its public roadmap), but overall language coverage is still far below managed models — verify Kyutai's current release matrix at [kyutai.org](https://kyutai.org/) before committing to a language.
 - **Voice selection is baked.** The model has a voice (or a small set); it does not clone.
 - **Tool use and reasoning quality** are substantially below a frontier text LLM. Moshi is a research-grade conversational model, not an agent-grade one.
 - **Compliance posture is yours.** Because you self-host, you also own HIPAA / GDPR / PCI posture. There is no shared-responsibility model.

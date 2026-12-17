@@ -19,7 +19,7 @@ See the official reference at [ai.google.dev/gemini-api/docs/live](https://ai.go
 
 ## Model and endpoint surface
 
-Gemini Live is served by model variants under the Live API. As of this writing, the relevant names you will see in Google's docs are the Gemini 2.0 and 2.5 Flash Live families, sometimes labelled with "native audio" vs. "half-cascade" variants (see Chapter 5 for the half-duplex/full-duplex distinction). Verify current model IDs and availability at [ai.google.dev/gemini-api/docs/live](https://ai.google.dev/gemini-api/docs/live) at integration time — the IDs rotate faster than any curriculum can track. <!-- needs-research: confirm current Gemini Live model IDs and the Live/Flash Live variant naming at author time -->
+Gemini Live is served by model variants under the Live API. The IDs rotate on a cadence no curriculum can track, so treat any specific name here as illustrative and verify against [ai.google.dev/gemini-api/docs/live](https://ai.google.dev/gemini-api/docs/live) at integration time. The families you will see in Google's docs span Flash-tier variants (e.g. `gemini-live-2.5-flash-native-audio`) and newer Live-specific models (e.g. `gemini-3.8-live`, with an `extended-thinking` sibling for reasoning-heavier turns); see Chapter 5 for the half-duplex/full-duplex distinction and the "native-audio" vs. cascaded-TTS variant split.
 
 - **Endpoint (WebSocket):** `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=<API_KEY>` for the Gemini Developer API, or a Vertex AI equivalent for enterprise GCP projects.
 - **Auth:** API key in the URL query (Developer API); OAuth / service-account auth (Vertex AI).
@@ -153,7 +153,7 @@ The specific affordance to know: Gemini Live's `interrupted` flag arrives as par
 
 ### 8. End
 
-Close the WebSocket. Session state is gone. Session resumption and context compression (for keeping long sessions within the model's context window) are documented capabilities worth investigating for long-running deployments. <!-- needs-research: verify the exact session-resumption API surface for the current Live API version -->
+Close the WebSocket. Session state is gone. Session resumption is a documented capability: enable `sessionResumption` in the `BidiGenerateContentSetup` message, and the server emits `SessionResumptionUpdate` events carrying a handle you can replay into a fresh socket's `SessionResumptionConfig.handle` to reattach to the prior context. Context-window compression is a parallel capability for keeping long sessions within the model's window. See Google's ["Start and manage live sessions"](https://ai.google.dev/gemini-api/docs/live-session) guide for the exact fields at integration time.
 
 ## The bits that are Gemini-specific
 
@@ -183,7 +183,7 @@ Input is 16 kHz PCM; output is 24 kHz PCM. Players and resamplers that worked on
 
 ### Session duration ceilings
 
-Gemini Live sessions have documented maximum durations — minutes to tens of minutes depending on the variant. Long-running phone calls will need session resumption (documented) or multi-session stitching. <!-- needs-research: verify the specific session-duration limits for the current Live API variants at author time -->
+Gemini Live sessions have documented maximum durations — Google's current guidance is roughly 15 minutes for audio-only sessions and around 2 minutes for audio+video sessions without compression, plus a per-WebSocket connection ceiling on the order of 10 minutes. Long-running phone calls will need session resumption and context-window compression (both documented) or multi-session stitching; verify the current numbers at [ai.google.dev/gemini-api/docs/live-session](https://ai.google.dev/gemini-api/docs/live-session) at integration time.
 
 ## A minimal walkthrough (Python, pseudo-code)
 

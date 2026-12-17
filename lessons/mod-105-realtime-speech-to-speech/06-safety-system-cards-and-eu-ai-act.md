@@ -57,12 +57,10 @@ The System Card discusses external red-team findings from OpenAI's pre-release e
 
 Google publishes model cards and safety evaluations for Gemini variants, including the Live-API-eligible variants. The relevant material is scattered across [ai.google.dev/gemini-api/docs/safety-settings](https://ai.google.dev/gemini-api/docs/safety-settings), the model release notes, and Google's responsible-AI posts. The engineering read:
 
-- **Safety categories are configurable per-request.** Unlike OpenAI's Realtime API (which bakes mitigations into the service), Gemini exposes a `safety_settings` array per request with categories (`HARASSMENT`, `HATE_SPEECH`, `SEXUALLY_EXPLICIT`, `DANGEROUS_CONTENT`) and threshold levels. In Live sessions, the settings apply to the session.
-- **Voice-cloning posture.** Gemini Live ships a small voice roster (`Charon`, `Kore`, `Puck`, others — verify current) and does not accept a reference voice at inference. Equivalent capability-side safeguard to OpenAI.
+- **Safety categories are configurable per-request.** Unlike OpenAI's Realtime API (which bakes mitigations into the service), Gemini exposes a `safety_settings` array with entries carrying a `category` (the `HARM_CATEGORY_*` constants — e.g. `HARM_CATEGORY_HARASSMENT`, `HARM_CATEGORY_HATE_SPEECH`, `HARM_CATEGORY_SEXUALLY_EXPLICIT`, `HARM_CATEGORY_DANGEROUS_CONTENT`, `HARM_CATEGORY_CIVIC_INTEGRITY`) and a `threshold`. In Live sessions, the settings apply to the session; cross-check the exact field names at [ai.google.dev/gemini-api/docs/safety-settings](https://ai.google.dev/gemini-api/docs/safety-settings) at integration time.
+- **Voice-cloning posture.** Gemini Live ships a curated prebuilt voice roster — on the order of 30 voices including names such as `Charon`, `Kore`, `Puck`, `Zephyr`, and `Fenrir` — and does not accept a reference voice at inference. Equivalent capability-side safeguard to OpenAI; list the current roster programmatically with `client.voices.list(type_=["prebuilt"])`.
 - **Grounding as a safety primitive.** Google Search grounding (Chapter 2) is both a feature and a hallucination mitigation; in domains where incorrect information would be harmful, enabling grounding is the recommended path.
 - **Video modality and privacy.** The continuous video / screen-share lane has privacy implications that are more subtle than audio. Faces in frame, sensitive text in frame, children in frame — these are consent and data-protection surfaces. The Live API does not surface per-frame privacy signals; your UX has to do it.
-
-<!-- needs-research: confirm the current roster of Gemini Live voices and the exact field names for safety_settings on the Live API at author time -->
 
 ## The Anthropic stance
 
@@ -105,7 +103,7 @@ Separate from the prohibition: Article 50 requires that AI systems interacting w
 Not EU-specific, but adjacent and often forgotten at this module's depth:
 
 - **Illinois BIPA** — biometric information includes voiceprints; consent requirements; private right of action.
-- **Federal NO FAKES Act (NOEXTE trajectory; verify current status)** — designed to create a federal right of publicity over digital likeness including voice. <!-- needs-research: confirm the enacted/pending status of the NO FAKES Act at author time; federal bills move -->
+- **Federal NO FAKES Act** — proposed federal right of publicity over digital likeness including voice; as of late 2026 it is still a bill (S.4591 / H.R.8915), has cleared the Senate Judiciary Committee, and has not been enacted. Verify current status before relying on it as a compliance input.
 - **State right-of-publicity laws** — California, New York, Tennessee ELVIS Act — all cover voice to varying degrees.
 
 These apply to **cloned** voices. Speech-native stacks that ship curated voices (OpenAI, Google) are at lower exposure; pipelines with cloned voices (Module 104 Chapter 5) have the primary exposure.

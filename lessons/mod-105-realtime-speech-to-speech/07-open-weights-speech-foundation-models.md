@@ -186,7 +186,7 @@ Common when input-side data residency is the binding constraint and the output s
 Each model's licence matters for commercial deployment. Read them, verify at author time. Rough shape as of this writing:
 
 - **Moshi:** MIT-licensed codebase, weights with permissive terms. Commercial use allowed.
-- **Spirit LM:** research-only licence — not permitted for commercial use. <!-- needs-research: confirm Spirit LM's current licence; Meta research licences evolve -->
+- **Spirit LM:** released under Meta's [FAIR Noncommercial Research License](https://ai.meta.com/resources/models-and-libraries/spiritlm-license-for-request/) — explicitly not permitted for commercial use or deployment in consumer-facing applications.
 - **Qwen2-Audio:** Apache 2.0-like permissive licence (verify current terms).
 - **SeamlessM4T:** CC-BY-NC for the research release of certain variants; commercial-permissible for others. Read the specific model card.
 - **Whisper:** MIT-licensed; fully commercial.
