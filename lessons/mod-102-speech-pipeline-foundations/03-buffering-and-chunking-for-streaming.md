@@ -23,7 +23,7 @@ Every codec and every voice-processing component defines a **frame** — a fixed
 | **20 ms** | Opus default, RTP packetisation default | Opus-over-WebRTC, SIP/RTP, most VADs, streaming ASR chunks |
 | **30 ms** | Opus supported mode | WebRTC VAD third option; some ASR SDKs |
 | **40 ms / 60 ms** | Opus supported modes | Rare; telephony with high jitter tolerance |
-| **80 ms** | Pipecat default audio frame size for pipelines <!-- needs-research: confirm current default in pipecat-ai repo at author time --> | Internal processor pipelines batching more work per frame |
+| **40 ms** | Pipecat default output chunk (`TransportParams.audio_out_10ms_chunks = 4`, [reference docs](https://reference-server.pipecat.ai/en/latest/api/pipecat.transports.base_transport.html)) | Internal processor pipelines batching more work per frame |
 | **~100 ms – 1 s** | ASR WebSocket message batching | Deepgram / AssemblyAI / provider streaming endpoints — dictated by server-side chunking |
 
 The numbers 10, 20, 40 are not random. Opus defines frames of 2.5, 5, 10, 20, 40, 60, 80, 100, 120 ms (see RFC 6716 §2.1.4). WebRTC VAD accepts only 10, 20, or 30 ms. Every other voice component is downstream of one of those decisions, so you will see those sizes repeatedly.

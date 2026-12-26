@@ -99,7 +99,7 @@ Properties:
 
 - **Universal on PSTN and SIP.** Every telephony stack speaks it. If your Twilio or Vonage SIP trunk is the transport, you will exchange µ-law or A-law packets.
 - **Fixed rate, no knobs.** No bitrate choice, no FEC, no DTX (in the base codec).
-- **Narrowband only — 300 Hz to 3.4 kHz effective.** Sibilants and brightness are gone. Expect WER to be 1.5–3× worse than wideband 16 kHz for the same utterance, on most ASR providers. <!-- needs-research: cite a provider's own narrowband-vs-wideband WER comparison if available -->
+- **Narrowband only — 300 Hz to 3.4 kHz effective.** Sibilants and brightness are gone. Expect materially worse WER than wideband 16 kHz for the same utterance; measure the delta on your own corpus, since public provider-to-provider numbers vary widely.
 - **No decoder state.** Each 8-bit sample is independent. Great for tolerating packet loss (you lose 20 ms, not a buffer's worth); terrible for compression.
 
 When you'll touch it:

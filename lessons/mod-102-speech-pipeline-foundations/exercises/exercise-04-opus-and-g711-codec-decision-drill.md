@@ -78,7 +78,7 @@ For each architecture, you should end up with 6–10 legs. Include the ingress, 
 
 ## Stretch goals
 
-- **Add a fourth architecture: speech-to-speech provider.** User on a browser (WebRTC), server bridges to OpenAI Realtime over a provider WebSocket. What codec is used on the provider leg today, and which knobs does the provider expose? Check current docs. <!-- needs-research: current OpenAI Realtime transport-level codec defaults and knobs at the time of the exercise -->
+- **Add a fourth architecture: speech-to-speech provider.** User on a browser (WebRTC), server bridges to OpenAI Realtime over a provider WebSocket. What codec is used on the provider leg today, and which knobs does the provider expose? Check current docs; at the time of writing the Realtime API accepts `pcm` (16-bit at 24 kHz), `pcmu` (G.711 μ-law), and `pcma` (G.711 A-law) as input/output formats, with WebRTC transport defaulting to 24 kHz PCM and Twilio Media Streams bridges typically using `pcmu`.
 - **Draw the transcoder in detail.** For Architecture 2's return path (TTS → µ-law out), diagram the three internal stages: decode-from-24 kHz, downsample-to-8 kHz, re-encode-to-µ-law. Where in the stage does clipping become a risk? Where does low-pass filtering have to happen?
 - **Negotiate against yourself.** Write a minimal SDP offer that your Architecture 1 server would send, listing Opus with FEC and DTX. Then write an answer as the browser would send it. Compare `m=audio` lines; note which attributes survive the negotiation.
 

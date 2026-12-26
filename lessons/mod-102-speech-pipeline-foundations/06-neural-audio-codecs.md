@@ -96,7 +96,7 @@ The 12.5 Hz rate is the headline number: at 100 tokens/second, speech is cheap e
 | EnCodec (general) | 48 kHz | 75 Hz | 4–32 | 300–2400 | 3–24 kbps |
 | Mimi | 24 kHz | 12.5 Hz | 8 | 100 | 1.1 kbps |
 
-<!-- needs-research: cross-check the Mimi comparison table against the Moshi tech report Table 1 at the time of authorship -->
+Mimi row (24 kHz, 12.5 Hz, 8 codebooks, 100 tokens/s, 1.1 kbps) matches the Moshi tech report ([arXiv:2410.00037](https://arxiv.org/abs/2410.00037)); EnCodec rows are the standard 24 kHz speech / 48 kHz general configurations from Défossez et al., 2023.
 
 ## Why 12.5 Hz matters for realtime
 

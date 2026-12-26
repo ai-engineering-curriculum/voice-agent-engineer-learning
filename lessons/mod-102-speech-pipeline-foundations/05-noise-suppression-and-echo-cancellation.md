@@ -97,7 +97,7 @@ When to pay for Krisp instead of using RNNoise:
 
 - **Your user base calls from loud or shared environments** (call-centre agents, retail, warehouse).
 - **Background-voice crosstalk is actually biting your ASR** — i.e., you've measured WER degradation that correlates with background speech.
-- **You can place the SDK where you need it.** Krisp provides client SDKs for desktop and mobile, as well as server-side integrations. Some contact-centre vendors (e.g., Twilio's Noise Cancellation feature powered by Krisp) run it as a provider-edge option, so you may be able to enable it without integrating the SDK yourself. <!-- needs-research: verify current Twilio Krisp integration branding and surface at author time -->
+- **You can place the SDK where you need it.** Krisp provides client SDKs for desktop and mobile, as well as server-side integrations. Some contact-centre vendors (e.g., Krisp ships as an `AudioProcessor` plug-in for the [Twilio Voice JavaScript SDK](https://sdk-docs.krisp.ai/docs/twilio-voice)) run it as a provider-edge option, so you may be able to enable it without integrating the SDK yourself.
 
 Krisp is not a replacement for AEC; run AEC first.
 

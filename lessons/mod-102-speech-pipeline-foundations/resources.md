@@ -63,8 +63,8 @@ Primary sources only. Cite these in your work; reach for secondary tutorials onl
 
 ## Reference tracks on the ladder (for the boundary chapter)
 
-- **nlp-engineer (L30)** — the AI-engineering-curriculum role that owns speech-model fine-tuning, representation extraction, and corpus-level quality work. <!-- needs-research: confirm the canonical nlp-engineer-learning repo URL within the ai-engineering-curriculum org at time of authorship -->
-- **ml-engineer (L20)** — the broader ML-foundation role that owns training pipelines, loss design, distributed training. <!-- needs-research: confirm the canonical ml-engineer-learning repo URL within the ai-engineering-curriculum org at time of authorship -->
+- **nlp-engineer (L30)** — the sibling ml-engineering-curriculum role that owns speech-model fine-tuning, representation extraction, and corpus-level quality work ([ml-engineering-curriculum/nlp-engineer-learning](https://github.com/ml-engineering-curriculum/nlp-engineer-learning)).
+- **ml-engineer (L20)** — the broader ML-foundation role that owns training pipelines, loss design, distributed training ([ml-engineering-curriculum/ml-engineer-learning](https://github.com/ml-engineering-curriculum/ml-engineer-learning)).
 
 ## Citation hygiene
 
