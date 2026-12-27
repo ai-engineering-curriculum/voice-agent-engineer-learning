@@ -2,7 +2,7 @@
 
 AI Engineering Curriculum · Level 35 · [learning](https://github.com/ai-engineering-curriculum/voice-agent-engineer-learning) · [solutions](https://github.com/ai-engineering-curriculum/voice-agent-engineer-solutions)
 
-_Generated 2026-12-20 by `aicg org completeness`._
+_Generated 2026-12-27 by `aicg org completeness`._
 
 **Overall: 100%**
 
@@ -16,7 +16,7 @@ _Generated 2026-12-20 by `aicg org completeness`._
 | Module | Status | Words | Chapters | Exercises | Quiz | Solutions |
 |---|---|---|---|---|---|---|
 | `mod-101-voice-agent-position` | ✅ Complete | 10,339 | 5 | 4 | — | 4/4 |
-| `mod-102-speech-pipeline-foundations` | ✅ Complete | 20,491 | 7 | 6 | — | 6/6 |
+| `mod-102-speech-pipeline-foundations` | ✅ Complete | 20,475 | 7 | 6 | — | 6/6 |
 | `mod-103-stt-production-engineering` | ✅ Complete | 24,631 | 7 | 6 | — | 6/6 |
 | `mod-104-tts-production-engineering` | ✅ Complete | 25,371 | 7 | 6 | — | 6/6 |
 | `mod-105-realtime-speech-to-speech` | ✅ Complete | 24,711 | 7 | 6 | — | 6/6 |
